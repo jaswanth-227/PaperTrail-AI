@@ -82,8 +82,8 @@ Single runs on a small library of road-extraction and breast-ultrasound papers.
 | | MRR | 0.79 |
 | | Right paper retrieved | 100% |
 | Labelled questions (5, road papers) | Precision@6 / Recall@6 | 66.67% / 93.33% |
-| | Citation validity / coverage | 100% / 81.82% |
-| | Faithfulness | 100% on 4 questions, 1 inconclusive |
+| | Citation validity / coverage | 100% / 77-82% |
+| | Faithfulness | 100% on scored answers; 3-4 of 5 scored per run |
 
 ## Limitations
 
