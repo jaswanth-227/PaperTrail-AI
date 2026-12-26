@@ -1,0 +1,20 @@
+# Web app
+streamlit
+
+# LLM, embeddings, reranking
+groq
+google-genai
+cohere
+
+# Retrieval
+qdrant-client
+rank-bm25
+
+# Paper discovery and PDF processing
+arxiv
+requests
+pypdf
+langchain-text-splitters
+
+# Configuration
+python-dotenv

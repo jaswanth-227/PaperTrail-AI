@@ -1,0 +1,128 @@
+[
+  {
+    "question": "What challenges in medical image segmentation does BreastSAM aim to address, particularly regarding the need for large annotated datasets and cross‑institution generalization of supervised models?",
+    "title": "BreastSAM: A Study of Segment Anything Model for Breast Tumor Detection in Ultrasound Images",
+    "paper_id": "050fdd72e1012c3f",
+    "page_number": 2,
+    "chunk_index": 3
+  },
+  {
+    "question": "What future steps are recommended to evaluate the generalizability of the Segment Anything Model for breast tumor detection in ultrasound images?",
+    "title": "BreastSAM: A Study of Segment Anything Model for Breast Tumor Detection in Ultrasound Images",
+    "paper_id": "050fdd72e1012c3f",
+    "page_number": 12,
+    "chunk_index": 1
+  },
+  {
+    "question": "What large-scale dataset did Meta develop that provides over a billion prompt‑mask pairs for training the Segment Anything Model?",
+    "title": "BreastSAM: A Study of Segment Anything Model for Breast Tumor Detection in Ultrasound Images",
+    "paper_id": "050fdd72e1012c3f",
+    "page_number": 4,
+    "chunk_index": 1
+  },
+  {
+    "question": "Which satellite imagery datasets are used to evaluate the Connectivity Attention Network for road extraction?",
+    "title": "CoANet: Connectivity Attention Network for Road Extraction from Satellite Imagery",
+    "paper_id": "0890a236fbd51675",
+    "page_number": 6,
+    "chunk_index": 4
+  },
+  {
+    "question": "What loss function does CoANet use to combine binary cross‑entropy and Dice coefficient for road segmentation?",
+    "title": "CoANet: Connectivity Attention Network for Road Extraction from Satellite Imagery",
+    "paper_id": "0890a236fbd51675",
+    "page_number": 4,
+    "chunk_index": 3
+  },
+  {
+    "question": "What IoU and APLS scores does the full four‑direction Strip Convolution Module (H, V, L, R) achieve on the SpaceNet dataset?",
+    "title": "CoANet: Connectivity Attention Network for Road Extraction from Satellite Imagery",
+    "paper_id": "0890a236fbd51675",
+    "page_number": 10,
+    "chunk_index": 0
+  },
+  {
+    "question": "What neural network architecture, including any pretrained components, is employed for pixel‑wise road extraction from satellite images?",
+    "title": "Fully Convolutional Network for Automatic Road Extraction from Satellite Imagery",
+    "paper_id": "6731ced4d4ca7cab",
+    "page_number": 2,
+    "chunk_index": 3
+  },
+  {
+    "question": "What evaluation metric does the fully convolutional network use to assess road extraction performance from satellite imagery?",
+    "title": "Fully Convolutional Network for Automatic Road Extraction from Satellite Imagery",
+    "paper_id": "6731ced4d4ca7cab",
+    "page_number": 2,
+    "chunk_index": 4
+  },
+  {
+    "question": "What neural network architecture is used for performing road segmentation on satellite imagery?",
+    "title": "Fully Convolutional Network for Automatic Road Extraction from Satellite Imagery",
+    "paper_id": "6731ced4d4ca7cab",
+    "page_number": 2,
+    "chunk_index": 1
+  },
+  {
+    "question": "What emotional and financial impacts can result from false‑positive breast ultrasound diagnoses?",
+    "title": "Classification of 2D Ultrasound Breast Cancer Images with Deep Learning",
+    "paper_id": "cc730c820298b128",
+    "page_number": 6,
+    "chunk_index": 5
+  },
+  {
+    "question": "Which deep learning architectures were evaluated, using both training from scratch and transfer learning, to classify 2‑D breast ultrasound images as malignant or benign?",
+    "title": "Classification of 2D Ultrasound Breast Cancer Images with Deep Learning",
+    "paper_id": "cc730c820298b128",
+    "page_number": 6,
+    "chunk_index": 4
+  },
+  {
+    "question": "What deep‑learning technique was employed to classify 2‑dimensional ultrasound images of breast cancer in the 2024 CVPR Workshops paper?",
+    "title": "Classification of 2D Ultrasound Breast Cancer Images with Deep Learning",
+    "paper_id": "cc730c820298b128",
+    "page_number": 1,
+    "chunk_index": 0
+  },
+  {
+    "question": "What components and evaluations are included in the BUSIS benchmark for breast ultrasound image segmentation?",
+    "title": "BUSIS: A Benchmark for Breast Ultrasound Image Segmentation",
+    "paper_id": "f4407196922e3c89",
+    "page_number": 1,
+    "chunk_index": 2
+  },
+  {
+    "question": "What are the definitions of Hausdorff Error (HE) and Mean Absolute Error (MAE) used to evaluate breast tumor segmentation in the BUSIS benchmark?",
+    "title": "BUSIS: A Benchmark for Breast Ultrasound Image Segmentation",
+    "paper_id": "f4407196922e3c89",
+    "page_number": 12,
+    "chunk_index": 0
+  },
+  {
+    "question": "Which segmentation models are referenced in the BUSIS benchmark paper, including MultiResUNet, CE‑Net, and DenseU‑Net?",
+    "title": "BUSIS: A Benchmark for Breast Ultrasound Image Segmentation",
+    "paper_id": "f4407196922e3c89",
+    "page_number": 27,
+    "chunk_index": 0
+  },
+  {
+    "question": "What evaluation protocol was employed to assess the DCNN models for breast lesion classification using the Br‑Dataset A?",
+    "title": "Explainable DCNN Decision Framework for Breast Lesion Classification from Ultrasound Images Based on Cancer Characteristics",
+    "paper_id": "fd54be8ef9e58014",
+    "page_number": 11,
+    "chunk_index": 3
+  },
+  {
+    "question": "What does the analysis of echogenicity uniformity reveal about its contribution to the BNet model’s decisions in classifying breast lesions?",
+    "title": "Explainable DCNN Decision Framework for Breast Lesion Classification from Ultrasound Images Based on Cancer Characteristics",
+    "paper_id": "fd54be8ef9e58014",
+    "page_number": 14,
+    "chunk_index": 0
+  },
+  {
+    "question": "What experiments were performed to evaluate how BNet and GNet explain deep convolutional neural network decisions for breast lesion classification using the Br‑Dataset B?",
+    "title": "Explainable DCNN Decision Framework for Breast Lesion Classification from Ultrasound Images Based on Cancer Characteristics",
+    "paper_id": "fd54be8ef9e58014",
+    "page_number": 11,
+    "chunk_index": 2
+  }
+]

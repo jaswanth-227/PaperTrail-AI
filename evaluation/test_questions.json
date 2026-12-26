@@ -1,0 +1,92 @@
+{
+  "dataset_name": "PaperTrail AI - Road Extraction RAG Evaluation",
+  "version": "1.1",
+  "test_cases": [
+    {
+      "id": "Q001",
+      "question": "What architecture is used for automatic road extraction?",
+      "expected_answer": "The paper proposes a Fully Convolutional Network belonging to the U-Net family. It uses a ResNet-34 encoder pretrained on ImageNet and a decoder adapted from the vanilla U-Net architecture.",
+      "relevant_paper": "Fully Convolutional Network for Automatic Road Extraction from Satellite Imagery",
+      "relevant_paper_id": "6731ced4d4ca7cab",
+      "supporting_pages": [
+        1,
+        2,
+        3
+      ],
+      "expected_keywords": [
+        "Fully Convolutional Network",
+        "U-Net",
+        "ResNet-34",
+        "encoder",
+        "decoder"
+      ]
+    },
+    {
+      "id": "Q002",
+      "question": "What is the role of the ResNet-34 encoder?",
+      "expected_answer": "The ResNet-34 encoder acts as a pretrained feature extractor. It extracts hierarchical features while progressively reducing spatial resolution.",
+      "relevant_paper": "Fully Convolutional Network for Automatic Road Extraction from Satellite Imagery",
+      "relevant_paper_id": "6731ced4d4ca7cab",
+      "supporting_pages": [
+        2,
+        3
+      ],
+      "expected_keywords": [
+        "ResNet-34",
+        "encoder",
+        "feature extraction",
+        "downsampling"
+      ]
+    },
+    {
+      "id": "Q003",
+      "question": "In the Fully Convolutional Network road extraction paper, how does the decoder reconstruct spatial information?",
+      "expected_answer": "The decoder progressively upsamples feature maps and combines them with corresponding encoder features through skip connections. This helps recover spatial details and improve localization.",
+      "relevant_paper": "Fully Convolutional Network for Automatic Road Extraction from Satellite Imagery",
+      "relevant_paper_id": "6731ced4d4ca7cab",
+      "supporting_pages": [
+        1,
+        2,
+        3
+      ],
+      "expected_keywords": [
+        "decoder",
+        "upsampling",
+        "skip connections",
+        "spatial details"
+      ]
+    },
+    {
+      "id": "Q004",
+      "question": "What is the main idea behind Fully Convolutional Networks?",
+      "expected_answer": "Fully Convolutional Networks replace fully connected layers with convolutional layers to produce spatial feature maps, which are upsampled to generate dense pixel-wise predictions.",
+      "relevant_paper": "Fully Convolutional Network for Automatic Road Extraction from Satellite Imagery",
+      "relevant_paper_id": "6731ced4d4ca7cab",
+      "supporting_pages": [
+        1
+      ],
+      "expected_keywords": [
+        "fully connected layers",
+        "convolutional layers",
+        "spatial feature maps",
+        "pixel-wise predictions"
+      ]
+    },
+    {
+      "id": "Q005",
+      "question": "What is the purpose of the contracting and expanding paths in U-Net?",
+      "expected_answer": "The contracting path captures contextual information through downsampling, while the expanding path restores spatial resolution and enables precise localization.",
+      "relevant_paper": "Fully Convolutional Network for Automatic Road Extraction from Satellite Imagery",
+      "relevant_paper_id": "6731ced4d4ca7cab",
+      "supporting_pages": [
+        2
+      ],
+      "expected_keywords": [
+        "contracting path",
+        "expanding path",
+        "context",
+        "localization"
+      ]
+    }
+  ]
+}
