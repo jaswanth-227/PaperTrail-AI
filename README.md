@@ -1,29 +1,38 @@
 # PaperTrail AI
 
-A research-paper assistant. It finds papers, indexes their text, and answers
-questions with citations to the paper, page and passage.
+A research assistant that finds academic papers and answers questions with
+citations to the paper, page and passage. When its library cannot answer, it
+searches online instead of answering from unrelated papers.
 
 ## Features
 
-- Paper search across OpenAlex, arXiv and Semantic Scholar, with duplicate removal
-- PDF text extraction (pypdf), cleaning and chunking with page metadata
-- Hybrid retrieval: Qdrant vector search + BM25, merged with Reciprocal Rank Fusion
-- Cohere reranking
-- Answers generated with `openai/gpt-oss-120b` on Groq
-- Citation checking and claim-level faithfulness evaluation
-- Streamlit demo
+- **Ask a question:** answers from the indexed library with citations
+- **Relevance check:** refuses to answer from unrelated or insufficient passages
+- **Automatic discovery:** searches OpenAlex, Semantic Scholar and arXiv, indexes
+  up to 2 accessible PDFs, then checks again
+- **Find papers:** lists papers on a topic, with CSV and BibTeX download
+- Hybrid retrieval (Qdrant + BM25 + Reciprocal Rank Fusion) and Cohere reranking
+- Claim-level faithfulness evaluation
 
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[PDF] --> B[Extract, clean, chunk] --> C[Gemini embeddings] --> D[(Qdrant)]
-    Q[Question] --> E[Vector search + BM25] --> F[RRF] --> G[Cohere rerank] --> H[Groq answer] --> I[Citation check]
-    D --> E
+flowchart TD
+    Q[Question] --> R[Hybrid retrieval + rerank]
+    R --> C{Can the passages answer it?}
+    C -- yes --> A[Answer with citations]
+    C -- no --> S[Search paper databases]
+    S --> P[Download and index PDFs]
+    P --> R2[Retrieve and check again]
+    R2 -- yes --> A
+    R2 -- no --> N[Say so, no answer]
 ```
 
-The paper search modules in `research/` are separate from the demo, which
-answers from papers that are already indexed.
+The relevance check has two stages: a minimum reranker score of 0.2, then a
+model judgment of whether the passages are sufficient.
+
+**Stack:** Python, Streamlit, Groq (`openai/gpt-oss-120b`), Gemini embeddings,
+Qdrant, rank-bm25, Cohere, pypdf.
 
 ## Setup (Windows PowerShell)
 
@@ -39,45 +48,52 @@ Create a `.env` file in the project root (never commit it):
 GROQ_API_KEY=your_key
 GEMINI_API_KEY=your_key
 COHERE_API_KEY=your_key
+SEMANTIC_SCHOLAR_API_KEY=your_key   # optional
+OPENALEX_API_KEY=your_key           # optional, larger allowance
 ```
 
-The paper database is not included in the repository. Index your own papers
-with the scripts in `ingestion/`, `embeddings/` and `vectorstore/`.
-
-## Run
+The library is not included in the repository. Add papers from the
+**Find papers** tab.
 
 ```powershell
 streamlit run app.py
 ```
 
-Run the evaluation (uses API quota; stop the app first):
+## Tests and evaluation
+
+Stop the app first, because the local database allows one program at a time.
 
 ```powershell
-python -m unittest evaluation.test_faithfulness   # offline, no API calls
-python -m evaluation.evaluate
+python -m unittest test_assistant evaluation.test_faithfulness evaluation.test_auto_eval  # no API calls
+python -m evaluation.evaluate              # 5 labelled questions
+python -m evaluation.evaluate_relevance    # answer or refuse
+python -m evaluation.auto_eval             # generated questions per paper
 ```
 
 ## Results
 
-Evaluation method v2, benchmark v1.1: 5 questions over 2 road-extraction papers.
+Single runs on a small library of road-extraction and breast-ultrasound papers.
 
-| Metric | Result |
-|---|---|
-| Precision@6 | 70% |
-| Recall@6 | 93.33% |
-| Mean Reciprocal Rank | 1.0 |
-| Citation validity | 100% |
-| Citation coverage | 83.33% |
-| Faithfulness | 100% (see note) |
-
-**Note on faithfulness:** four questions were judged in the full run. The fifth
-failed there and was re-judged from its saved answer after a fix to the
-evaluator. The other metrics come from the full run.
+| Evaluation | Metric | Result |
+|---|---|---|
+| Answer or refuse (12 questions) | Correct decisions | 12/12 |
+| Generated questions (18, 6 papers) | Source passage in top 6 | 88.9% |
+| | Source passage ranked first | 72.2% |
+| | MRR | 0.79 |
+| | Right paper retrieved | 100% |
+| Labelled questions (5, road papers) | Precision@6 / Recall@6 | 66.67% / 93.33% |
+| | Citation validity / coverage | 100% / 81.82% |
+| | Faithfulness | 100% on 4 questions, 1 inconclusive |
 
 ## Limitations
 
-- Very small test set; all five questions target one of the two papers.
-- Faithfulness is judged by the same model that writes the answers. It is an
-  estimate, not ground truth.
-- A valid citation means the cited passage was retrieved, not that it supports
-  every sentence before it.
+- Test sets are small and may not carry over to other topics.
+- Some of the 12 answer-or-refuse questions were also used to choose the score
+  threshold, so that result is optimistic.
+- The generated questions were not reviewed, and some are ambiguous. They test
+  retrieval only.
+- Faithfulness is judged by the same model that writes the answers.
+- A valid citation means the passage was retrieved, not that it supports every
+  sentence.
+- Only papers with a downloadable PDF can be indexed, and free API limits slow
+  indexing.
