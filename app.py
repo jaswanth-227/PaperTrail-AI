@@ -1,6 +1,7 @@
 """PaperTrail AI.  Run with:  streamlit run app.py"""
 
 import logging
+import re
 
 import streamlit as st
 
@@ -22,6 +23,17 @@ MESSAGES = {
                           "answer, so none was written."
 }
 
+# Matches "I want research papers on X" and similar requests.
+PAPER_REQUEST = re.compile(
+    r"^\s*(?:please\s+)?"
+    r"(?:(?:i\s+(?:want|need)|i\s+am\s+looking\s+for|give\s+me|show\s+me|"
+    r"get\s+me|find(?:\s+me)?|list|search(?:\s+for)?)\s+)?"
+    r"(?:(?:some|all|the)\s+)?(?:(?:research|reference)\s+)?"
+    r"(?:papers|articles|publications)\s+"
+    r"(?:on|about|related\s+to|regarding)\s+(.+?)[\s?.!]*$",
+    re.I
+)
+
 st.set_page_config(page_title="PaperTrail AI", page_icon="📄")
 st.title("📄 PaperTrail AI")
 st.caption("Ask a research question.")
@@ -39,8 +51,26 @@ with answer_tab:
         asked = st.form_submit_button("Ask")
 
     if asked:
+        request = PAPER_REQUEST.match(question)
+
         if not question.strip():
             st.warning("Type a question first.")
+        elif request:
+            # A list of papers is a search, not a question about passages.
+            topic_wanted = request.group(1)
+            st.session_state.pop("outcome", None)
+            st.session_state.pop("found", None)
+            try:
+                with st.spinner("Searching research databases..."):
+                    papers, errors = find_papers(
+                        topic_wanted, per_source=30, max_results=30
+                    )
+                st.session_state["found"] = (topic_wanted, papers, errors)
+                st.info(f"You asked for a list of papers. {len(papers)} "
+                        "results are in the Find papers tab.")
+            except Exception as error:
+                logging.getLogger("papertrail").exception("Search failed")
+                st.error(f"Search failed: {str(error)[:200]}")
         else:
             st.session_state.pop("outcome", None)
 

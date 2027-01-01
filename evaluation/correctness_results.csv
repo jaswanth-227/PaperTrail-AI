@@ -1,0 +1,20 @@
+﻿question_id,question,verdict,statuses,missing_or_wrong,answer,my_check
+Q001,What architecture is used for automatic road extraction?,CORRECT,PRESENT PRESENT PRESENT PRESENT,,"The automatic‑road‑extraction system proposed by Buslaev et al. uses a fully convolutional network belonging to the U‑Net family. The network combines a ResNet‑34 encoder that is pretrained on ImageNet with a decoder that is adapted from the vanilla U‑Net architecture   
+
+The U‑Net‑style design follows the usual contracting‑path / expanding‑path pattern: the contracting path repeatedly applies convolutions and pooling to capture context while down‑sampling the feature maps, and the expanding path upsamples the feature maps and merges them with high‑resolution features from the contracting path via skip‑connections, producing a pixel‑by‑pixel mask of road classes   
+
+A different approach, CoANet, also adopts an encoder‑decoder architecture for road extraction. Its encoder‑decoder network incorporates an Atrous Spatial Pyramid Pooling (ASPP) module, a strip‑convolution module (SCM) placed in the decoder to capture long‑range context in four directions, and a connectivity‑attention (CoA) module that models relationships between neighboring pixels",
+Q002,What is the role of the ResNet-34 encoder?,CORRECT,PRESENT PRESENT PRESENT,,"The ResNet‑34 encoder provides the encoder part of the U‑Net‑like encoder‑decoder network, acting as the feature‑extraction backbone that supplies hierarchical image representations to the decoder.  
+
+
+
+It is initialized with weights pre‑trained on ImageNet and starts with a 7 × 7 convolution (stride 2) followed by max‑pooling (stride 2); thereafter it consists of repeated residual blocks, where the first convolution of each block uses stride 2 to perform down‑sampling while subsequent convolutions use stride 1.",
+Q003,"In the Fully Convolutional Network road extraction paper, how does the decoder reconstruct spatial information?",CORRECT,PRESENT PRESENT PRESENT,,"The decoder is built from a series of decoder blocks that are paired with the encoder blocks at the same spatial resolution.  
+Each decoder block first applies a 1 × 1 convolution to reduce the number of filters, follows with batch‑normalization, and then uses a transposed convolution to up‑sample the feature map, restoring a higher spatial resolution.  
+The up‑sampled feature map is concatenated with the feature map transmitted from the matching encoder block through a skip‑connection, allowing low‑level spatial detail from the encoder to be combined with the up‑sampled decoder representation.",
+Q004,What is the main idea behind Fully Convolutional Networks?,CORRECT,PRESENT PRESENT PRESENT,,"The main idea of Fully Convolutional Networks is to treat a CNN as a feature extractor while replacing its fully‑connected layers with convolutional layers so that the network outputs spatial feature maps rather than only classification scores.
+
+These spatial feature maps are then upsampled to produce dense, pixel‑wise predictions, enabling the model to generate a complete segmentation mask for an entire input image in a single forward pass.",
+Q005,What is the purpose of the contracting and expanding paths in U-Net?,CHECK_BY_HAND,CHECK_BY_HAND PRESENT CHECK_BY_HAND PRESENT,CHECK_BY_HAND: The contracting path captures context. | CHECK_BY_HAND: The expanding path restores spatial resolution.,"The contracting path in a U‑Net “captures context” by progressively down‑sampling the feature maps while increasing the number of channels, thereby extracting high‑level information from the input image.  
+
+The expanding (or decoding) path “enables precise localization” by up‑sampling the low‑resolution feature maps back to the original image resolution; each up‑sampled block is combined with corresponding high‑resolution features from the contracting path via skip‑connections, which restores spatial detail for pixel‑wise prediction.",

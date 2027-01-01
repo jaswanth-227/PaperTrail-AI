@@ -31,6 +31,10 @@ from generation.rag_chain import generate_with_retry
 # Token limits for both faithfulness calls live only here.
 JUDGE_MAX_COMPLETION_TOKENS = 2200
 VERIFIER_MAX_COMPLETION_TOKENS = 1200
+# Long answers need a longer reply. The ceiling keeps one call within
+# Groq's per-minute token limit.
+JUDGE_TOKENS_PER_SENTENCE = 450
+JUDGE_TOKENS_CEILING = 4500
 
 # Share of a sentence's content words the propositions must cover.
 MIN_WORD_COVERAGE = 0.8
@@ -651,6 +655,14 @@ def is_rate_limit_error(error: Exception) -> bool:
     )
 
 
+def judge_token_limit(sentence_count: int) -> int:
+    return min(
+        JUDGE_TOKENS_CEILING,
+        max(JUDGE_MAX_COMPLETION_TOKENS,
+            JUDGE_TOKENS_PER_SENTENCE * sentence_count)
+    )
+
+
 def get_judge_result(
     messages: list,
     sentences: list,
@@ -668,7 +680,9 @@ def get_judge_result(
         try:
             print(f"Faithfulness judge attempt {attempt}/{max_attempts}...")
 
-            raw = request_completion(current, JUDGE_MAX_COMPLETION_TOKENS)
+            raw = request_completion(
+                current, judge_token_limit(len(sentences))
+            )
 
             return validate_judgement(parse_judge_response(raw), sentences)
 
