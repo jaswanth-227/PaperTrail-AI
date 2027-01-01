@@ -223,7 +223,7 @@ Chaitanya Bharathi Institute of Technology (CBIT)
 
 - OpenAlex, Semantic Scholar and arXiv
 - Groq, Google Gemini, Cohere and Qdrant
-- Chaitanya Bharathi Institute of Technology (CBIT)
+
 
 ---
 
