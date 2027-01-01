@@ -4,7 +4,7 @@ import logging
 
 from evaluation.faithfulness import evaluate_faithfulness
 from generation.rag_chain import generate_answer
-from research.auto_ingest import find_papers, ingest_papers, library_titles
+from research.auto_ingest import find_papers, ingest_papers, library_titles, stored_chunks
 from retrieval.relevance import assess_relevance
 from retrieval.reranker import search_with_reranking
 
@@ -12,9 +12,15 @@ log = logging.getLogger("papertrail")
 
 
 def check_library(question: str) -> tuple:
-    chunks = search_with_reranking(
-        query=question, candidate_k=30, top_k=6, paper_id=None
-    )
+    try:
+        chunks = search_with_reranking(
+            query=question, candidate_k=30, top_k=6, paper_id=None
+        )
+    except Exception:
+        # A new install has no library; any other failure is real.
+        if stored_chunks():
+            raise
+        chunks = []
     return chunks, assess_relevance(question, chunks)
 
 

@@ -128,12 +128,21 @@ def find_papers(query: str, per_source: int = 10,
     return relevant[:max_results], errors
 
 
+def stored_chunks() -> list:
+    """All chunks, or none on a new install with no library yet."""
+
+    try:
+        return load_chunks()
+    except (FileNotFoundError, ValueError):
+        return []
+
+
 def indexed_identities() -> set:
     """IDs, DOIs and titles of the papers already in Qdrant."""
 
     identities = set()
 
-    for chunk in load_chunks():
+    for chunk in stored_chunks():
         identities.add(chunk.get("paper_id"))
         identities.add(normalize_doi(chunk.get("doi")))
         identities.add(normalize_title(chunk.get("title")))
@@ -145,7 +154,7 @@ def indexed_identities() -> set:
 
 
 def library_titles() -> list:
-    return sorted({c["title"] for c in load_chunks() if c.get("title")})
+    return sorted({c["title"] for c in stored_chunks() if c.get("title")})
 
 
 def is_indexed(paper: dict, identities: set) -> bool:
